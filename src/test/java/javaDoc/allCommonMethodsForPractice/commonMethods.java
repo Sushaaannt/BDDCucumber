@@ -2,9 +2,7 @@ package javaDoc.allCommonMethodsForPractice;
 
 import org.testng.annotations.Test;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
+import java.util.*;
 
 public class commonMethods {
     @Test
@@ -18,18 +16,18 @@ public class commonMethods {
         al.add(688);
         System.out.println(al.size());
         for(Integer al1:al){
-            System.out.println(al1);
+            System.out.print(al1+ " ");
         }
-        System.out.println("========Remove==========");
+        System.out.println("\n========Remove==========");
         al.remove(0);
         for(Integer al1:al){
-            System.out.println(al1);
+            System.out.print(al1+ " ");
         }
-        System.out.println("=========Replace/update=========");
+        System.out.println("\n=========Replace/update=========");
         al.set(3,787);
         int i =al.set(4,555);
         for(Integer al1:al){
-            System.out.println(al1);
+            System.out.print(al1+ " ");
         }
         System.out.println("Replaced integer at 4th place is "+ i);
 
@@ -38,17 +36,17 @@ public class commonMethods {
         arr.add(100);
         arr.add(200);
         arr.add(300);
-        System.out.println(arr);
-
         al.addAll(arr);
-
+        System.out.print(al);
+        System.out.println("\n=========sorting========");
+        Collections.sort(al);
         System.out.println(al);
     }
     @Test
     public void hashsetmethod()
     {
         // Creating an empty HashSet
-        HashSet<String> h = new HashSet<String>();
+        HashSet<String> h = new HashSet<>();
 
         // Adding elements into HashSet
         // using add() method
@@ -93,5 +91,23 @@ public class commonMethods {
 
         // Displaying the new Set after Cloning;
         System.out.println("The new set: " + cloned_set);
+    }
+    public static void main(String[] args) {
+        String a="sushant Bodke";
+        String b= String.valueOf(a.charAt(6))+String.valueOf(a.charAt(8));
+        a=a.replace(" ","");
+        a=a.replace("B","");
+        System.out.print(a+b);
+
+
+
+//        String []b =a.split("");
+//       for (int i =0 ; i<a.length();i++){
+//           System.out.print(a.charAt(i));
+//           if (b[i].equalsIgnoreCase("t")||b[i].equalsIgnoreCase("B")||){
+//               a.replace("t","");
+//
+//           }
+//       }
     }
 }
