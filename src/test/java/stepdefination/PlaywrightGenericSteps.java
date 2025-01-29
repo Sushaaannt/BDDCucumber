@@ -1,11 +1,17 @@
 package stepdefination;
 
 import com.microsoft.playwright.*;
+import com.microsoft.playwright.Frame;
+import com.microsoft.playwright.options.LoadState;
 
 import java.awt.*;
 import java.nio.file.Paths;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+
+import static stepdefination.GenericSteps.jsonh;
+import static stepdefination.GenericSteps.logger;
 
 
 public class PlaywrightGenericSteps {
@@ -34,7 +40,7 @@ public class PlaywrightGenericSteps {
         Playwright playwright = Playwright.create(createOptions);
         Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions()
                         .setHeadless(headlessRun).setChannel("chrome")
-               // .setExecutablePath(Paths.get(pathToChrome))
+                .setExecutablePath(Paths.get(pathToChrome))
                 .setChromiumSandbox(true));
 
         browserContext = browser.newContext(new Browser.NewContextOptions().setViewportSize((int) width,(int) height));
@@ -45,5 +51,102 @@ public class PlaywrightGenericSteps {
         page.navigate(url);
         currentWindowCount = browserContext.pages().size();
         System.out.println("current Window Count : "+currentWindowCount);
+    }
+    public String getPlaywrightElementAttribute(String identifier) throws Exception {
+        String elementIdentifier = jsonh.getJsonData("value",identifier);
+        try {
+            logger.info("Attribute for the given element is : "+ elementIdentifier);
+            return elementIdentifier;
+        } catch (Exception e) {
+            logger.info("Failed to get Attribute for element " +identifier);
+            throw new RuntimeException(e);
+        }
+    }
+    public String getPlaywrightElementAttribute(String identifier,String dynamicValue1,String dynamicValue2) throws Exception {
+        try {
+            String elementIdentifier = jsonh.getJsonData("value", identifier);
+
+            if (elementIdentifier.contains(dynamicValue1)) {
+            /*if (dynamicValue1.charAt(0) == '#') {
+                dynamicValue1=TestdataHandler.getTestData(dynamicValue1);
+                logger.info("Dynamic Value from Excel : "+dynamicValue1);
+            }*/
+                elementIdentifier = elementIdentifier.replace("dynamicValue1", dynamicValue1);
+            }
+            if (elementIdentifier.contains(dynamicValue2)) {
+            /*if (dynamicValue2.charAt(0) == '#') {
+                dynamicValue2=TestdataHandler.getTestData(dynamicValue1);
+                logger.info("Dynamic Value from Excel : "+dynamicValue2);
+            }*/
+                elementIdentifier = elementIdentifier.replace("dynamicValue2", dynamicValue2);
+            }
+
+            logger.info("Attribute for the given element is : " + elementIdentifier);
+            return elementIdentifier;
+        } catch (Exception e) {
+            logger.info("Failed to get Attribute for element " + identifier);
+            throw new RuntimeException(e);
+        }
+    }
+
+    public ElementHandle findElementInFrames(String elementIdentifier){
+        List<Frame> frames = page.frames();
+        for (Frame frame:frames){
+            try {
+               element=frame.waitForSelector(elementIdentifier,new Frame.WaitForSelectorOptions().setTimeout((Integer.parseInt("2"))*1000));
+               if(element!=null){
+                   frame.page().bringToFront();
+                   logger.info("Found element in frame");
+                   return element;
+               }
+            } catch (Exception e) {
+                logger.info("Failed to find element in frame");
+            }
+        }
+        return null;
+    }
+    public ElementHandle getPlaywrightElement(String identifier) throws Exception {
+        page.waitForLoadState(LoadState.DOMCONTENTLOADED,
+                new Page.WaitForLoadStateOptions().setTimeout(6000));
+
+        String elementIdentifier=getPlaywrightElementAttribute(identifier);
+        element=findElementInFrames(elementIdentifier);
+        if(element!=null){
+            page.bringToFront();
+            logger.info("Element Found!");
+            return element;
+        }
+        return null;
+    }
+    public ElementHandle getPlaywrightElement(String identifier,String dynamicValue1,String dynamicValue2) throws Exception {
+        page.waitForLoadState(LoadState.DOMCONTENTLOADED,
+                new Page.WaitForLoadStateOptions().setTimeout(6000));
+
+        String elementIdentifier=getPlaywrightElementAttribute(identifier,dynamicValue1,dynamicValue2);
+        element=findElementInFrames(elementIdentifier);
+        if(element!=null){
+            page.bringToFront();
+            logger.info("Element Found!");
+            return element;
+        }
+        return null;
+    }
+    public boolean user_verifies_if_element_is_visible(String identifier) throws Exception {
+        element=getPlaywrightElement(identifier);
+        return element.isVisible();
+    }
+    public String user_captures_text_for_element(String identifier) throws Exception {
+        element=getPlaywrightElement(identifier);
+        logger.info("captured text for given element is : "+ element.textContent());
+        return element.textContent();
+    }
+    public void user_select_value_from_dropdown(String identifier,String value) throws Exception {
+        element=getPlaywrightElement(identifier);
+        element.waitForSelector(new Locator.WaitForOptions().setTimeout(5000).toString());  // 5 seconds timeout
+        logger.info("user will select value from dropdown : "+ element.textContent());
+        element.selectOption(value);
+        if (!element.inputValue().equalsIgnoreCase(value)){
+
+        }
     }
 }

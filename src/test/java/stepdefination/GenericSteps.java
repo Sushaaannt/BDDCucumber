@@ -5,7 +5,9 @@ import java.io.IOException;
 import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.time.Duration;
 import java.util.*;
+import java.util.NoSuchElementException;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -22,6 +24,9 @@ import org.openqa.selenium.*;
 import generic.JsonHandler;
 import io.cucumber.java.en.Given;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.FluentWait;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class GenericSteps {
 
@@ -112,6 +117,21 @@ public class GenericSteps {
 				System.out.println("Trying to recover from exception "+ e);
 			}
 		}
+	}
+	public void wait_For_Element_Fluently_And_Click(String identifier) throws Throwable {
+		FluentWait<WebDriver> wait = new FluentWait<>(driver)
+				//.withTimeout(30, TimeUnit.SECONDS)  // Wait for a maximum of 30 seconds
+				//.pollingEvery(5, TimeUnit.SECONDS)  // Check every 5 seconds
+				.withTimeout(Duration.ofSeconds(30))
+				.pollingEvery(Duration.ofSeconds(5))
+				.ignoring(NoSuchElementException.class);  // Ignore "NoSuchElementException" while waiting
+		element = wait.until(ExpectedConditions.elementToBeClickable(WebElementHandler.getElement(identifier)));
+		element.click();
+	}
+	public void wait_For_Element_Explicitly_And_Click(String identifier) throws Throwable {
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+		element = wait.until(ExpectedConditions.elementToBeClickable(WebElementHandler.getElement(identifier)));
+		element.click();
 	}
 	//@Before
 	public void preExecution(Scenario scenario){

@@ -181,5 +181,3 @@ In this case:
 - **Avoid `Thread.sleep()`** unless you absolutely have to. It pauses the test unnecessarily and can lead to longer test execution times.
 
 ---
-
-Let me know if you need more clarification or examples on any of these!
