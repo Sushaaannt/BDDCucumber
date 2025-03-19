@@ -133,3 +133,93 @@ Certainly! Below is a point-by-point breakdown of some common classes in the **J
 | **Best Use Case**      | When you need key-value pairs sorted by key.                                                                            |
 
 ---
+![img.png](img.png)
+
+In Java, `Iterator` and `Enumerator` are both used to iterate over collections, but they have some differences in terms of functionality and usage.
+
+### 1. **Iterator**
+`Iterator` is part of the Java Collections Framework (introduced in JDK 1.2), and it provides a more modern and flexible way to iterate over the elements of a collection.
+
+#### Key Features of `Iterator`:
+- **Has Next**: `iterator.hasNext()` checks if there are more elements to iterate over.
+- **Next**: `iterator.next()` retrieves the next element.
+- **Remove**: `iterator.remove()` removes the last element returned by the iterator (optional operation).
+
+#### Example:
+```java
+import java.util.*;
+
+public class IteratorExample {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>();
+        list.add("Java");
+        list.add("Python");
+        list.add("C++");
+        
+        Iterator<String> iterator = list.iterator();
+        
+        while (iterator.hasNext()) {
+            System.out.println(iterator.next());
+        }
+    }
+}
+```
+
+**Output:**
+```
+Java
+Python
+C++
+```
+
+### 2. **Enumerator**
+`Enumerator` was part of the original version of the Java Collections Framework (before JDK 1.2) and is considered somewhat outdated. It is still available in the `java.util` package for backward compatibility, but its use is discouraged in favor of `Iterator`.
+
+#### Key Features of `Enumerator`:
+- **Has More Elements**: `enumeration.hasMoreElements()` checks if there are more elements.
+- **Next Element**: `enumeration.nextElement()` retrieves the next element (throws `NoSuchElementException` if no more elements).
+
+Unlike `Iterator`, `Enumerator` does **not** have a method for removing elements.
+
+#### Example:
+```java
+import java.util.*;
+
+public class EnumeratorExample {
+    public static void main(String[] args) {
+        Vector<String> vector = new Vector<>();
+        vector.add("Java");
+        vector.add("Python");
+        vector.add("C++");
+        
+        Enumeration<String> enumeration = vector.elements();
+        
+        while (enumeration.hasMoreElements()) {
+            System.out.println(enumeration.nextElement());
+        }
+    }
+}
+```
+
+**Output:**
+```
+Java
+Python
+C++
+```
+
+### **Differences Between Iterator and Enumerator:**
+
+| Feature          | **Iterator**                        | **Enumerator**                           |
+|------------------|-------------------------------------|------------------------------------------|
+| **Introduced**    | Java 1.2 (JDK)                      | Java 1.0 (pre-JDK 1.2)                  |
+| **Remove Method** | Yes (`iterator.remove()`)           | No                                       |
+| **Compatibility** | Modern collections (e.g., `List`, `Set`) | Legacy collections (e.g., `Vector`)     |
+| **Thread-Safety** | Not thread-safe (but can be made thread-safe via external synchronization) | Not thread-safe                        |
+| **Usage**         | Preferred for new code              | Legacy code (discouraged in modern code) |
+
+### When to Use:
+- **Use `Iterator`** when working with modern collections (like `ArrayList`, `HashSet`, etc.) and when you need to remove elements during iteration.
+- **Use `Enumerator`** only when dealing with legacy code or older classes like `Vector` or `Stack` (though it’s better to update to newer collections if possible).
+
+If you’re writing new code, always prefer `Iterator` over `Enumerator`.
