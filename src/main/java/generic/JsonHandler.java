@@ -16,10 +16,10 @@ public class JsonHandler {
 	public static JsonHandler instance = null;
 	public static ObjectMapper mapper = null ;
 
-	public void setApplicationPage(String page) {
+	public static void setApplicationPage(String page) {
 		JsonHandler.page = page;
 	}
-	public void setApplication(String application) {
+	public static void setApplication(String application) {
 		JsonHandler.application = application;
 	}
 

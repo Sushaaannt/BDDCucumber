@@ -180,11 +180,9 @@ public class FileOperations {
         FileInputStream fileRead=new FileInputStream(XLSXFile);
         wb=new XSSFWorkbook(fileRead);
         int index = wb.getSheetIndex(sheetName);
-        if(index==-1){
-            
-        }else {
-            sheet=wb.getSheetAt(index);
-        }
+
+        sheet=wb.getSheetAt(index);
+
         row=sheet.getRow(0);
         if(row==null){
             row=sheet.createRow(0);
@@ -232,10 +230,10 @@ public class FileOperations {
             int colNum=-1;
             if(index==-1)
                 return false;
-            
+
             sheet=wb.getSheetAt(index);
            row=sheet.getRow(0);
-           
+
            for (int i =0 ; i<row.getLastCellNum();i++){
                try{
                    if(row.getCell(i).getStringCellValue().trim().equalsIgnoreCase(columnName)){
@@ -251,11 +249,11 @@ public class FileOperations {
            row=sheet.getRow(rowNumber-1);
            if(row==null)
                row=sheet.createRow(rowNumber-1);
-           
+
            cell=row.getCell(colNum);
            if (cell==null)
                cell=row.createCell(colNum);
-           
+
            cell.setCellValue(data);
            fileOut=new FileOutputStream(XLSXFile);
            wb.write(fileOut);
@@ -278,7 +276,7 @@ public class FileOperations {
             row=sheet.getRow(0);
 
             for (int i =0 ; i<row.getLastCellNum();i++){
-                
+
                     if(row.getCell(i).getStringCellValue().trim().equalsIgnoreCase(columnName)){
                         colIndex=i;
                         break;
