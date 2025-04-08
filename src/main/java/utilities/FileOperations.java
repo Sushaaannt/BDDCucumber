@@ -300,4 +300,16 @@ public class FileOperations {
             return cellData;
         }
     }
+    public static class FileOperationException extends RuntimeException {
+        public FileOperationException(String message, Throwable cause) {
+            super(message, cause);
+        }
+    }
+
+    public static class SheetNotFoundException extends RuntimeException {
+        public SheetNotFoundException(String message) {
+            super(message);
+        }
+    }
 }
+

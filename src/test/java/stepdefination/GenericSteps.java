@@ -8,7 +8,6 @@ import java.nio.file.Paths;
 import java.time.Duration;
 import java.util.*;
 import java.util.NoSuchElementException;
-import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -19,6 +18,8 @@ import helper.TestRunner;
 import io.cucumber.java.After;
 import io.cucumber.java.Scenario;
 import io.cucumber.junit.CucumberOptions;
+import org.apache.log4j.LogManager;
+import org.apache.log4j.Logger;
 import org.openqa.selenium.*;
 
 import generic.JsonHandler;
@@ -36,7 +37,7 @@ public class GenericSteps {
 	public static String MethodName;
 	WebElement element = null;
 
-	final static Logger logger = Logger.getLogger(String.valueOf(GenericSteps.class));
+	static final Logger logger = LogManager.getLogger(PlaywrightGenericSteps.class);
 	public static String ClassName;
 
 	static GenericSteps genericSteps =null;

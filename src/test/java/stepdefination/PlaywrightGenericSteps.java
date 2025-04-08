@@ -3,6 +3,7 @@ package stepdefination;
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.Frame;
 import com.microsoft.playwright.options.LoadState;
+import com.microsoft.playwright.options.WaitForSelectorState;
 
 import java.awt.*;
 import java.nio.file.Paths;
@@ -89,22 +90,46 @@ public class PlaywrightGenericSteps {
         }
     }
 
-    public ElementHandle findElementInFrames(String elementIdentifier){
+    public ElementHandle findElementInFrames(String elementIdentifier) {
+        if (elementIdentifier == null || elementIdentifier.trim().isEmpty()) {
+            logger.error("Element identifier cannot be null or empty");
+            throw new IllegalArgumentException("Element identifier cannot be null or empty");
+        }
+
         List<Frame> frames = page.frames();
-        for (Frame frame:frames){
+        if (frames.isEmpty()) {
+            logger.info("No frames found in the page");
+            return null;
+        }
+
+        logger.info("Searching for element '" + elementIdentifier + "' in " + frames.size() + " frames");
+
+        for (int i = 0; i < frames.size(); i++) {
+            Frame frame = frames.get(i);
             try {
-               element=frame.waitForSelector(elementIdentifier,new Frame.WaitForSelectorOptions().setTimeout((Integer.parseInt("2"))*1000));
-               if(element!=null){
-                   frame.page().bringToFront();
-                   logger.info("Found element in frame");
-                   return element;
-               }
+                // Configure wait options
+                Frame.WaitForSelectorOptions options = new Frame.WaitForSelectorOptions()
+                        .setTimeout(2000) // 2 seconds timeout
+                        .setState(WaitForSelectorState.VISIBLE); // Wait for visibility
+
+                element = frame.waitForSelector(elementIdentifier, options);
+
+                if (element != null) {
+                    frame.page().bringToFront();
+                    logger.info("Element found in frame " + (i + 1) + " with URL: " + frame.url());
+                    return element;
+                }
+            } catch (TimeoutError te) {
+                logger.debug("Timeout while searching in frame " + (i + 1) + ": " + te.getMessage());
             } catch (Exception e) {
-                logger.info("Failed to find element in frame");
+                logger.warn("Error searching in frame " + (i + 1) + ": " + e.getMessage());
             }
         }
+
+        logger.warn("Element '" + elementIdentifier + "' not found in any frame");
         return null;
     }
+
     public ElementHandle getPlaywrightElement(String identifier) throws Exception {
         page.waitForLoadState(LoadState.DOMCONTENTLOADED,
                 new Page.WaitForLoadStateOptions().setTimeout(6000));
