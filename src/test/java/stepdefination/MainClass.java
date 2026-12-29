@@ -12,8 +12,6 @@ public class MainClass {
 
 	public void launchScript() throws Throwable {
 
-		System.setProperty("webdriver.chrome.driver",
-				"/Users/sushaaannt/Eclipse/EclipseWorkspace/seleniumbased/drivers/chromedriver");
 		WebDriver driver = new ChromeDriver();
 		driver.get("https://www.google.com/");
 		element= WebElementHandler.getElement("search");

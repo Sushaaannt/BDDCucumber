@@ -1,1 +1,12 @@
+# build output
 /target/
+# logs & reports
+/logs/
+/allure-results/
+/allure-report/
+# OS / IDE files
+.DS_Store
+.idea/
+*.iml
+# browser drivers are downloaded automatically by Selenium Manager
+/drivers/

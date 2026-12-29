@@ -25,7 +25,6 @@ public class PlaywrightGenericSteps {
     String waitTime="3";
 
     public static void launchBrowser(){
-        String pathToChrome="/Users/sushaaannt/Eclipse/EclipseWorkspace/seleniumbased/drivers/chromedriver";
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         double width = screenSize.getWidth();
         double height = screenSize.getHeight();
@@ -40,8 +39,9 @@ public class PlaywrightGenericSteps {
         }
         Playwright playwright = Playwright.create(createOptions);
         Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions()
+                        // channel "chrome" = use the Google Chrome installed on this machine
+                        // (setExecutablePath must point to a browser, never to chromedriver)
                         .setHeadless(headlessRun).setChannel("chrome")
-                .setExecutablePath(Paths.get(pathToChrome))
                 .setChromiumSandbox(true));
 
         browserContext = browser.newContext(new Browser.NewContextOptions().setViewportSize((int) width,(int) height));
@@ -167,11 +167,12 @@ public class PlaywrightGenericSteps {
     }
     public void user_select_value_from_dropdown(String identifier,String value) throws Exception {
         element=getPlaywrightElement(identifier);
-        element.waitForSelector(new Locator.WaitForOptions().setTimeout(5000).toString());  // 5 seconds timeout
+        element.waitForElementState(com.microsoft.playwright.options.ElementState.VISIBLE,
+                new ElementHandle.WaitForElementStateOptions().setTimeout(5000));  // 5 seconds timeout
         logger.info("user will select value from dropdown : "+ element.textContent());
         element.selectOption(value);
         if (!element.inputValue().equalsIgnoreCase(value)){
-
+            throw new AssertionError("Dropdown value was not selected: " + value);
         }
     }
 }

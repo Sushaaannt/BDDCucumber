@@ -34,8 +34,9 @@ public class FileOperations {
             try (XSSFWorkbook workbook = new XSSFWorkbook()) {
                 XSSFSheet spreadsheet = workbook.createSheet(sheetName);
                 XSSFRow rowhead = spreadsheet.createRow((short) 0);
-                FileOutputStream fileOut = new FileOutputStream(XLSXFile);
-                workbook.write(fileOut);
+                try (FileOutputStream fileOut = new FileOutputStream(XLSXFile)) {
+                    workbook.write(fileOut);
+                }
             }
         } catch (Exception e) {
             logger.info(e.getMessage());
@@ -187,9 +188,9 @@ public class FileOperations {
         if(row==null){
             row=sheet.createRow(0);
         }
-        if(row.getLastCellNum()==-1){
-            cell=row.createCell(row.getLastCellNum());
-        }
+        // getLastCellNum() is -1 for an empty row, otherwise the index AFTER the last cell
+        int nextColumn = Math.max(row.getLastCellNum(), 0);
+        cell=row.createCell(nextColumn);
         cell.setCellValue(columnName);
         FileOutputStream fileOut = new FileOutputStream(XLSXFile);
         wb.write(fileOut);
@@ -291,7 +292,7 @@ public class FileOperations {
                 style.setFillForegroundColor(IndexedColors.YELLOW.getIndex());
                 //style.setFillForegroundColor(IndexedColors.RED.getIndex());
                 //style.setFillForegroundColor(IndexedColors.PALE_BLUE.getIndex());
-                style.setFillForegroundColor(FillPatternType.SOLID_FOREGROUND.getCode());
+                style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
                 cell.setCellStyle(style);
                 fileOut=new FileOutputStream(XLSXFile);
                 wb.write(fileOut);

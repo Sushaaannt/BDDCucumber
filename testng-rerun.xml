@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Rerun failed scenarios">
+    <test name="Rerun">
+        <classes>
+            <class name="framework.runners.FailedRerunRunner"/>
+        </classes>
+    </test>
+</suite>

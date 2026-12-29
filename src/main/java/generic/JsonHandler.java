@@ -1,8 +1,8 @@
 package generic;
 
 import java.io.File;
-import io.cucumber.core.internal.com.fasterxml.jackson.databind.JsonNode;
-import io.cucumber.core.internal.com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class JsonHandler {
 
@@ -73,7 +73,7 @@ public class JsonHandler {
 
 					case "type":
 						type = crrWebElementObject.path("type").asText();
-						return locator;
+						return type;
 
 					}
 				}

@@ -14,8 +14,6 @@ public class WebElementHandler {
     static WebElement element;
 
     public static void launch_browser() throws Throwable {
-        System.setProperty("webdriver.chrome.driver",
-                "/Users/sushaaannt/Eclipse/EclipseWorkspace/seleniumbased/drivers/chromedriver");
         driver = new ChromeDriver();
         driver.get("https://www.google.com/");
         element = WebElementHandler.getElement("search");

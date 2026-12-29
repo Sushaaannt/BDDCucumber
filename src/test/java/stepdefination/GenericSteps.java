@@ -18,8 +18,8 @@ import helper.TestRunner;
 import io.cucumber.java.After;
 import io.cucumber.java.Scenario;
 import io.cucumber.junit.CucumberOptions;
-import org.apache.log4j.LogManager;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.*;
 
 import generic.JsonHandler;
@@ -37,7 +37,7 @@ public class GenericSteps {
 	public static String MethodName;
 	WebElement element = null;
 
-	static final Logger logger = LogManager.getLogger(PlaywrightGenericSteps.class);
+	static final Logger logger = LogManager.getLogger(GenericSteps.class);
 	public static String ClassName;
 
 	static GenericSteps genericSteps =null;
@@ -75,7 +75,8 @@ public class GenericSteps {
 			method_Name.invoke(instanceOfRequiredClass);
 
 		} catch (Exception e) {
-			throw new Exception();
+			// keep the real cause, otherwise the failure message is empty
+			throw new Exception("Could not run " + className + "." + methodName, e);
 		}
 	}
 	public void user_enter_text_in_textbox(String identifier,String value){
@@ -156,7 +157,7 @@ public class GenericSteps {
 	}
 	@After
 	public void postExecution(Scenario scenario) throws IOException {
-		if(applicationName.equalsIgnoreCase("Replatforming")){
+		if("Replatforming".equalsIgnoreCase(applicationName)){
 			String tmpDir = System.getProperty("java.io.tmpdir");
 			File folder = new File(tmpDir);
 			File [] files = folder.listFiles();
@@ -172,7 +173,7 @@ public class GenericSteps {
 			try {
 				String scenarioName = "Failed_step_"+scenario.getName();
 				String failedScreenshotPath="Execution Report path";
-				if (applicationName.equalsIgnoreCase("replatforming")){
+				if ("replatforming".equalsIgnoreCase(applicationName)){
 					PlaywrightGenericSteps.page.screenshot(new Page.ScreenshotOptions()
 							.setPath(Paths.get(failedScreenshotPath + scenarioName + ".png")).setFullPage(true));
 				}
@@ -253,14 +254,14 @@ public class GenericSteps {
         return filteredScenarioTags;
     }
 
-	@Given("user navigates to <url> using chrome broser")
+	// {string} matches the quoted value in the feature file: "https://..."
+	@Given("user navigates to {string} using chrome browser")
 	public void userNavigatesToUrlUsingChromeBrowser(String url){
-		System.setProperty("webdriver.chrome.driver",
-				"/Users/sushaaannt/Eclipse/EclipseWorkspace/seleniumbased/drivers/chromedriver");
+		// Selenium 4.6+ downloads the right chromedriver itself (Selenium Manager)
 		driver = new ChromeDriver();
 		driver.get(url);
 	}
-	@Given("user switches to application \"([^\"]*)\"$")
+	@Given("^user switches to application \"([^\"]*)\"$")
 	public void users_witches_to_application(String application){
 		applicationName=application;
 		jsonh.setApplication(application);

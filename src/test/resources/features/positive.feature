@@ -13,7 +13,7 @@ Feature: Title of your feature
     @demotag
   Scenario Outline: Title of your scenario outline
 
-    Given user navigates to <url> using chrome browser
+    Given user navigates to "<url>" using chrome browser
 
 
     Examples: 
